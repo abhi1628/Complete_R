@@ -1,0 +1,32 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
+*_cache/
+*_files/
+.quarto/
+renv/library/
+renv/staging/
+
+# Generated output from the scripts
+output/
+24_packages_and_testing/tempconv/tests/testthat/_snaps/
+*.tar.gz
+*.Rcheck/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
