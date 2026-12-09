@@ -1,0 +1,53 @@
+---
+title: "Fuel Efficiency Report (Quarto)"
+author: "Complete R Programming"
+format:
+  html:
+    toc: true
+    code-fold: show
+  pdf: default
+execute:
+  echo: true
+  warning: false
+  message: false
+params:
+  min_cyl: 4
+---
+
+Quarto is the successor to R Markdown. It uses the same Markdown and the same knitr engine for R, but it is a standalone program that also runs Python (through Jupyter), Julia and Observable JS. Chunk options move into `#|` comments at the top of each chunk.
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(ggplot2)
+```
+
+The data has `{r} nrow(mtcars)` cars with an average of `{r} round(mean(mtcars$mpg), 1)` mpg.
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Average fuel efficiency by number of cylinders"
+mtcars |>
+  filter(cyl >= params$min_cyl) |>
+  group_by(cyl) |>
+  summarise(cars = n(), mean_mpg = round(mean(mpg), 1)) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: fig-weight
+#| fig-cap: "Heavier cars travel fewer miles per gallon."
+#| fig-width: 6
+#| fig-height: 4
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x) +
+  theme_minimal()
+```
+
+See @fig-weight and @tbl-summary for cross-references, which Quarto numbers automatically.
+
+::: {.callout-tip}
+Render with `quarto render report.qmd`, or `quarto render report.qmd -P min_cyl:6` to change the parameter. `quarto preview` re-renders on every save.
+:::

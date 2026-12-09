@@ -1,0 +1,14 @@
+Package: tempconv
+Type: Package
+Title: Temperature Conversion Helpers
+Version: 0.1.0
+Authors@R: person("Abhishek", "Singh", role = c("aut", "cre"), email = "maintainer@example.com")
+Description: A small example package from the Complete R Programming repository.
+    Converts temperatures between Celsius, Fahrenheit and Kelvin and classifies
+    them, to demonstrate package structure, documentation and testing.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1

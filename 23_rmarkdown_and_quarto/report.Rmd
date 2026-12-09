@@ -1,0 +1,72 @@
+---
+title: "Fuel Efficiency Report"
+author: "Complete R Programming"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+params:
+  min_cyl: 4
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 6, fig.height = 4)
+library(dplyr)
+library(ggplot2)
+```
+
+## Introduction
+
+This report analyses the built-in `mtcars` data. It is an example of **literate programming**: text, code and results live in one file, and the numbers in this paragraph are computed when the report is rendered. The data has `r nrow(mtcars)` cars, and the average fuel efficiency is `r round(mean(mtcars$mpg), 1)` miles per gallon.
+
+The report takes a parameter, `min_cyl = `r params$min_cyl``, which filters the data. Render with a different value using `rmarkdown::render("report.Rmd", params = list(min_cyl = 6))`.
+
+## Data
+
+```{r data}
+cars <- mtcars |>
+  mutate(model = rownames(mtcars)) |>
+  filter(cyl >= params$min_cyl)
+knitr::kable(head(cars[, c("model", "mpg", "cyl", "hp", "wt")]), caption = "First six cars")
+```
+
+## Summary by cylinders
+
+```{r summary}
+cars |>
+  group_by(cyl) |>
+  summarise(cars = n(), mean_mpg = round(mean(mpg), 1), mean_hp = round(mean(hp))) |>
+  knitr::kable()
+```
+
+## Weight and fuel efficiency
+
+```{r plot, fig.cap = "Heavier cars travel fewer miles per gallon."}
+ggplot(cars, aes(wt, mpg, colour = factor(cyl))) +
+  geom_point(size = 2) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "black") +
+  labs(x = "Weight (1000 lbs)", y = "MPG", colour = "Cylinders") +
+  theme_minimal()
+```
+
+```{r model}
+fit <- lm(mpg ~ wt, data = cars)
+```
+
+Each additional 1000 lbs of weight is associated with a change of **`r round(coef(fit)[2], 2)` mpg** (R-squared = `r round(summary(fit)$r.squared, 2)`).
+
+## Hidden code, shown results
+
+```{r hidden, echo = FALSE}
+cat("The heaviest car is", cars$model[which.max(cars$wt)], "\n")
+```
+
+## Other languages in the same document
+
+```{python, eval = FALSE}
+# With the reticulate package installed, Python chunks run inside an R Markdown report
+import statistics
+print(statistics.mean([21.0, 22.8, 21.4]))
+```
