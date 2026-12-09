@@ -65,8 +65,12 @@ cat("The heaviest car is", cars$model[which.max(cars$wt)], "\n")
 
 ## Other languages in the same document
 
-```{python, eval = FALSE}
-# With the reticulate package installed, Python chunks run inside an R Markdown report
+R Markdown can also run Python. Install the reticulate package, then write a chunk that
+starts with ```` ```{python} ```` instead of ```` ```{r} ````. Objects pass between the two
+languages: `py$x` reads a Python variable from R, and `r.x` reads an R variable from Python.
+The block below is shown as plain text, so this report renders without reticulate:
+
+```python
 import statistics
 print(statistics.mean([21.0, 22.8, 21.4]))
 ```
